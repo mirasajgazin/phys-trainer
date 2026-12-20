@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"></head><body>
+<meta charset="utf-8">
+<title>Экзамен. Физика. Первый симместр</title>
+<meta name="claude:search" content="Тренажёр для подготовки к экзамену по физике: 534 вопроса с вариантами ответа, билеты по 30 вопросов. Режимы: тренировка, непройденные вопросы, экзамен и разбор своих ошибок. Объяснения к ответам, формулы картинками, светлая и тёмная тема.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Unbounded:wght@500;700&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday, study tool
+   IDEA a printed exam answer sheet: 40 numbered cells that fill as you go
+   PICTURE the answer sheet grid itself, beside the live question card
+   COLOUR white ground, near-black ink, ultramarine lead, green correct, red wrong
+   TYPE Unbounded for numbers and titles + Onest for text
+   LAYOUT laptop: sheet + score left, question right; phone: title, sheet strip, question */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101216);--ink:light-dark(#15171c,#eceef2);--mute:light-dark(#5d6370,#9aa1ad);--line:light-dark(#dcdfe5,#2a2e36);--soft:light-dark(#f3f4f7,#181b21);--lead:light-dark(#2b36e6,#8a92ff);--leadsoft:light-dark(#e8eaff,#22265a);--ok:light-dark(#0a8048,#4fd18b);--oksoft:light-dark(#e3f5ea,#13321f);--bad:light-dark(#cc2b39,#ff7782);--badsoft:light-dark(#fbe7e9,#3a1a1e)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+button,input{font:inherit;color:inherit}
+.band{padding-block:clamp(20px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1320px;margin:0 auto}
+h1{font:700 clamp(26px,3.6vw,42px)/1.08 Unbounded,sans-serif;letter-spacing:-.02em;margin:0}
+.top{display:flex;flex-wrap:wrap;gap:16px 24px;align-items:end;justify-content:space-between;margin-bottom:24px}
+.sub{color:var(--mute);margin:8px 0 0}
+.modes{display:flex;gap:6px;background:var(--soft);padding:5px;border-radius:12px}
+.modes button{border:0;background:none;padding:9px 14px;border-radius:9px;cursor:pointer;font-weight:500;color:var(--mute)}
+.modes button[aria-pressed=true]{background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line)}
+.grid{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr);gap:clamp(20px,3vw,40px);align-items:start}
+.side{position:sticky;top:16px;display:grid;gap:18px}
+.sheet{border:1px solid var(--line);border-radius:14px;padding:16px}
+.sheet h2,.res h2{font:500 14px/1.2 Onest,sans-serif;color:var(--mute);margin:0 0 12px}
+.cells{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:6px}
+.cell{aspect-ratio:1;border:1.5px solid var(--line);border-radius:8px;background:none;cursor:pointer;font:500 13px/1 Unbounded,sans-serif;color:var(--mute);padding:0}
+.cell.cur{border-color:var(--lead);color:var(--lead)}
+.cell.done{background:var(--leadsoft);border-color:var(--leadsoft);color:var(--lead)}
+.cell.ok{background:var(--ok);border-color:var(--ok);color:var(--bg)}
+.cell.bad{background:var(--bad);border-color:var(--bad);color:var(--bg)}
+.score{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.score div{background:var(--soft);border-radius:12px;padding:12px}
+.score b{display:block;font:700 24px/1.1 Unbounded,sans-serif;white-space:nowrap}
+.score span{font-size:13px;color:var(--mute)}
+.goal{font-size:14px;color:var(--mute);margin:0}
+.goal b{color:var(--ink)}
+.card{border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px)}
+.qn{display:flex;justify-content:space-between;gap:12px;color:var(--mute);font-size:14px;margin-bottom:14px}
+.qn b{font:700 15px Unbounded,sans-serif;color:var(--lead)}
+.q{font-size:clamp(18px,2vw,21px);line-height:1.45;font-weight:500;margin:0 0 22px;overflow-wrap:anywhere}
+.opts{display:grid;gap:10px}
+.opt{display:flex;gap:14px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:var(--bg);border-radius:12px;padding:12px 14px;cursor:pointer;min-height:52px;overflow-wrap:anywhere}
+.opt:hover{border-color:var(--lead)}
+.opt .k{flex:none;width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:var(--soft);font:500 13px Unbounded,sans-serif}
+.opt.sel{border-color:var(--lead);background:var(--leadsoft)}
+.opt.sel .k{background:var(--lead);color:var(--bg)}
+.opt.ok{border-color:var(--ok);background:var(--oksoft)}
+.opt.ok .k{background:var(--ok);color:var(--bg)}
+.opt.bad{border-color:var(--bad);background:var(--badsoft)}
+.opt.bad .k{background:var(--bad);color:var(--bg)}
+.opt:disabled{cursor:default}
+img.f{vertical-align:middle;max-width:100%;width:auto}
+.fx{display:inline-block;vertical-align:middle;max-width:none;flex:none}
+:root[data-theme=dark] img.f,:root[data-theme=dark] .fx{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) img.f,:root:not([data-theme=light]) .fx{filter:invert(1)}}
+.nav{display:flex;flex-wrap:wrap;gap:10px;justify-content:space-between;margin-top:22px}
+.btn{border:1.5px solid var(--line);background:var(--bg);border-radius:11px;padding:11px 18px;cursor:pointer;font-weight:600;min-height:44px}
+.btn.main{background:var(--lead);border-color:var(--lead);color:var(--bg)}
+.btn:disabled{opacity:.4;cursor:default}
+.note{font-size:14px;color:var(--mute);margin:14px 0 0}
+.res{display:grid;gap:18px}
+.big{display:flex;flex-wrap:wrap;gap:12px 32px;align-items:baseline}
+.big b{font:700 clamp(48px,7vw,80px)/1 Unbounded,sans-serif;letter-spacing:-.03em}
+.rev{display:grid;gap:12px}
+.rev article{border:1px solid var(--line);border-left:4px solid var(--bad);border-radius:0 12px 12px 0;padding:14px 16px}
+.rev p{margin:0 0 8px;overflow-wrap:anywhere}
+.rev .a{color:var(--ok);font-weight:500;margin:0}
+.rev .y{color:var(--bad);margin:0 0 4px}
+.load{color:var(--mute);padding:40px 0}
+.why{margin-top:18px;border-top:1px solid var(--line);padding-top:16px}
+.why h3{font:500 14px/1.2 Onest,sans-serif;color:var(--lead);margin:0 0 10px}
+.why p{margin:0 0 10px;overflow-wrap:anywhere}
+.why .wait{color:var(--mute)}
+.why .err{color:var(--bad);font-size:14px}
+.btn.sm{min-height:36px;padding:7px 14px;font-size:14px}
+@media(prefers-reduced-motion:no-preference){.why .wait::after{content:'';display:inline-block;width:1em;animation:dots 1.2s steps(4) infinite;text-align:left}}
+@keyframes dots{0%{content:''}25%{content:'.'}50%{content:'..'}75%{content:'...'}}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}.side{position:static}.cells{grid-template-columns:repeat(10,minmax(0,1fr));gap:4px}.cell{font-size:11px;border-radius:6px}}
+@media(max-width:420px){.cells{grid-template-columns:repeat(8,minmax(0,1fr))}.modes button{padding:8px 10px;font-size:14px}}
+</style>
+
+<div class="band">
+  <div class="top">
+    <div>
+      <h1>Физика: тренажёр экзамена</h1>
+      <p class="sub" id="sub">Загрузка базы вопросов…</p>
+    </div>
+    <div class="modes" role="group" aria-label="Режим">
+      <button id="m-train" aria-pressed="true">Тренировка</button>
+      <button id="m-new" aria-pressed="false">Непройденные</button>
+      <button id="m-exam" aria-pressed="false">Экзамен</button>
+      <button id="m-err" aria-pressed="false">Мои ошибки</button>
+    </div>
+  </div>
+  <div class="grid">
+    <aside class="side">
+      <div class="sheet">
+        <h2 id="sheet-h">Бланк ответов</h2>
+        <div class="cells" id="cells"></div>
+      </div>
+      <div class="score">
+        <div><b id="s-ok">0</b><span>верно</span></div>
+        <div><b id="s-bad">0</b><span>ошибок</span></div>
+        <div><b id="s-pts">0</b><span>баллов</span></div>
+      </div>
+      <p class="goal">В билете 30 вопросов: один вопрос ≈ 3,33 балла.</p>
+    </aside>
+    <main id="main"><p class="load" id="load">Загружаю 534 вопроса…</p></main>
+  </div>
+</div>
+
+<script>
+{
+const N=30, L='ABCDE';
+let BANK=[], mode='train', ticket=[], cur=0, finished=false;
+const $=id=>document.getElementById(id);
+const store={get(k,d){try{return JSON.parse(localStorage.getItem(k))??d}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+let errs=new Set(store.get('phys_errs',[]));
+let seen=new Set(store.get('phys_seen',[]));
+function markSeen(id){seen.add(id);store.set('phys_seen',[...seen])}
+let EXP={};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+function md(s){return esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').split(/\n{2,}/).map(p=>'<p>'+p.replace(/\n/g,'<br>')+'</p>').join('')}
+function whyBox(id){const t=EXP[id];return t?`<div class="why"><h3>Почему так</h3>${md(t)}</div>`:''}
+
+function shuffle(a){a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+function build(ids){
+  return ids.map(id=>{const q=BANK[id];const opts=shuffle([...new Set(q.o)]);return{id,opts,right:q.o[0],pick:null}});
+}
+function newTicket(){
+  let pool;
+  if(mode==='err'){pool=shuffle([...errs]).slice(0,N)}
+  else if(mode==='new'){pool=shuffle(BANK.map((_,i)=>i).filter(i=>!seen.has(i))).slice(0,N)}
+  else pool=shuffle(BANK.map((_,i)=>i)).slice(0,N);
+  ticket=build(pool);cur=0;finished=false;render();
+}
+function setMode(m){
+  mode=m;
+  ['train','new','exam','err'].forEach(x=>$('m-'+x).setAttribute('aria-pressed',x===m));
+  newTicket();
+}
+$('m-train').onclick=()=>setMode('train');
+$('m-new').onclick=()=>setMode('new');
+$('m-exam').onclick=()=>setMode('exam');
+$('m-err').onclick=()=>setMode('err');
+
+function counts(){
+  let ok=0,bad=0;
+  ticket.forEach(t=>{if(t.pick==null)return;if(mode==='exam'&&!finished)return;t.pick===t.right?ok++:bad++});
+  return{ok,bad};
+}
+function cells(){
+  $('cells').innerHTML=ticket.map((t,i)=>{
+    let c='cell';
+    if(t.pick!=null){c+=(mode==='exam'&&!finished)?' done':(t.pick===t.right?' ok':' bad')}
+    if(i===cur&&!finished)c+=' cur';
+    return `<button class="${c}" data-i="${i}" aria-label="Вопрос ${i+1}">${i+1}</button>`;
+  }).join('');
+  $('cells').querySelectorAll('.cell').forEach(b=>b.onclick=()=>{cur=+b.dataset.i;showQ()});
+  const c=counts();
+  $('s-ok').textContent=c.ok;$('s-bad').textContent=c.bad;$('s-pts').textContent=(Math.round(c.ok*1000/Math.max(ticket.length,1))/10).toLocaleString('ru-RU');
+  $('sheet-h').textContent=mode==='err'?`Мои ошибки: ${errs.size} в списке`:mode==='new'?`Непройденные: осталось ${BANK.length-seen.size} из ${BANK.length}`:(mode==='exam'?'Бланк ответов, экзамен':'Бланк ответов, тренировка');
+}
+function render(){
+  if(mode==='err'&&!ticket.length){
+    $('main').innerHTML=`<div class="card"><p class="q">Список ошибок пуст.</p><p class="note">Вопросы, на которые вы ответите неверно в тренировке или экзамене, попадут сюда. Здесь их можно прорешать заново: верный ответ убирает вопрос из списка.</p><div class="nav"><button class="btn main" id="go-train">К тренировке</button></div></div>`;
+    $('go-train').onclick=()=>setMode('train');cells();return;
+  }
+  if(mode==='new'&&!ticket.length){
+    $('main').innerHTML=`<div class="card"><p class="q">Вы прошли все ${BANK.length} вопроса.</p><p class="note">Каждый вопрос уже встретился вам хотя бы раз. Можно начать заново: список пройденных очистится, а список ошибок сохранится.</p><div class="nav"><button class="btn main" id="restart">Начать заново</button></div></div>`;
+    $('restart').onclick=()=>{seen=new Set();store.set('phys_seen',[]);newTicket()};cells();return;
+  }
+  showQ();
+}
+function showQ(){
+  if(finished&&mode==='exam'&&cur<0){return result()}
+  const t=ticket[cur],q=BANK[t.id];
+  const reveal=t.pick!=null&&(mode!=='exam'||finished);
+  const answered=ticket.filter(x=>x.pick!=null).length;
+  $('main').innerHTML=`<div class="card">
+    <div class="qn"><span><b>${cur+1}</b> из ${ticket.length}</span><span>вопрос № ${t.id+1} в базе · отвечено ${answered}</span></div>
+    <p class="q">${q.q}</p>
+    <div class="opts">${t.opts.map((o,i)=>{
+      let c='opt';
+      if(reveal){if(o===t.right)c+=' ok';else if(o===t.pick)c+=' bad'}
+      else if(o===t.pick)c+=' sel';
+      return `<button class="${c}" data-i="${i}" ${reveal?'disabled':''}><span class="k">${L[i]}</span><span>${o}</span></button>`}).join('')}</div>
+    ${reveal&&t.pick!==t.right?'<p class="note">Неверно. Правильный ответ выделен зелёным.</p>':''}
+    ${reveal&&t.pick===t.right?'<p class="note">Верно.</p>':''}
+    ${reveal?whyBox(t.id):''}
+    <div class="nav">
+      <button class="btn" id="prev" ${cur===0?'disabled':''}>Назад</button>
+      <span style="display:flex;gap:10px;flex-wrap:wrap">
+        ${finished?'<button class="btn" id="tores">К результату</button>':''}
+        ${!finished&&(mode==='exam'||answered===ticket.length)?'<button class="btn" id="fin">Завершить</button>':''}
+        <button class="btn main" id="next">${cur===ticket.length-1?(finished?'Новый билет':'К результату'):'Далее'}</button>
+      </span>
+    </div></div>`;
+  $('main').querySelectorAll('.opt').forEach(b=>b.onclick=()=>pick(+b.dataset.i));
+  $('prev').onclick=()=>{cur--;showQ()};
+  $('next').onclick=()=>{if(cur<ticket.length-1){cur++;showQ()}else if(finished){newTicket()}else finish()};
+  if($('fin'))$('fin').onclick=finish;
+  if($('tores'))$('tores').onclick=result;
+  cells();
+}
+function pick(i){
+  const t=ticket[cur];
+  if(t.pick!=null&&(mode!=='exam'||finished))return;
+  t.pick=t.opts[i];
+  if(mode!=='exam'){markSeen(t.id);track(t)}
+  showQ();
+  if(mode==='exam'&&cur<ticket.length-1)setTimeout(()=>{cur++;showQ()},250);
+}
+function track(t){
+  if(t.pick===t.right)errs.delete(t.id);else errs.add(t.id);
+  store.set('phys_errs',[...errs]);
+}
+function finish(){
+  const left=ticket.filter(t=>t.pick==null).length;
+  if(left&&!finished&&!$('main').dataset.warn){
+    $('main').dataset.warn='1';
+    const n=document.createElement('p');n.className='note';n.style.color='var(--bad)';
+    n.textContent=`Без ответа ${left}. Нажмите «Завершить» ещё раз, чтобы сдать как есть.`;
+    $('main').querySelector('.card').appendChild(n);return;
+  }
+  delete $('main').dataset.warn;
+  if(mode==='exam')ticket.forEach(t=>{if(t.pick!=null){markSeen(t.id);track(t)}});
+  finished=true;result();
+}
+function result(){
+  const ok=ticket.filter(t=>t.pick===t.right).length,total=ticket.length;
+  const pts=ok/total*100;
+  const wrong=ticket.filter(t=>t.pick!==t.right);
+  const scale=total===N?'':` (вопросов в билете ${total})`;
+  $('main').innerHTML=`<div class="card res">
+    <h2>Результат${scale}</h2>
+    <div class="big"><b>${ok} / ${total}</b><span>${pts.toFixed(1).replace('.',',')} баллов за экзамен</span></div>
+    <div class="nav" style="margin-top:0"><button class="btn main" id="again">Новый билет</button>${wrong.length?'<button class="btn" id="toerr">Прорешать ошибки</button>':''}</div>
+    ${wrong.length?`<h2>Ошибки: ${wrong.length}</h2><div class="rev">${wrong.map(t=>`<article><p>${BANK[t.id].q}</p><p class="y">Ваш ответ: ${t.pick??'нет ответа'}</p><p class="a">Верно: ${t.right}</p>${whyBox(t.id)}</article>`).join('')}</div>`:'<p class="note">Ни одной ошибки.</p>'}
+  </div>`;
+  $('again').onclick=newTicket;
+  if($('toerr'))$('toerr').onclick=()=>setMode('err');
+  cells();
+}
+
+Promise.all([fetch('qs.json').then(r=>r.json()),fetch('exp.json').then(r=>r.json()).catch(()=>({}))]).then(([d,x])=>{
+  BANK=d;EXP=x;
+  $('sub').textContent=`В базе ${BANK.length} вопросов. Каждый билет: 30 случайных, варианты перемешаны.`;
+  newTicket();
+}).catch(()=>{$('load').textContent='Не удалось загрузить вопросы. Обновите страницу.'});
+}
+</script>
+</body></html>
